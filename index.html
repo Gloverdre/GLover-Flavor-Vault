@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GLover Flavor Vault</title>
+<meta name="claude:search" content="A digital cookbook website of Southern, Lowcountry and Gullah Geechee inspired recipes. Browse cards by appetizers, main dishes, side dishes, desserts and others, search, filter by tag, open a recipe to cook from, and add, edit or delete recipes with photos. Clean white blog layout with green links, like a GitFood or Mediumish recipe site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&family=Righteous&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111613);--ink:light-dark(#212529,#eef2ee);--soft:light-dark(#646b66,#a5b0a8);--line:light-dark(#dfe3e0,#303933);--chip:light-dark(#f1f3f1,#232b26);--green:light-dark(#00794c,#45cf97);--btn:#00794c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1142px;margin:auto;padding-inline:max(16px,3vw)}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.go{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.del{color:light-dark(#b3261e,#ff9d94)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:6px 18px;min-height:76px;flex-wrap:wrap}
+.logo{display:flex;margin-right:auto}.logo svg{width:52px;height:52px}
+.top nav{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
+.top nav a{color:var(--soft);font-size:15px;line-height:44px}.top nav a.on{color:var(--ink);font-weight:600}
+#q{width:190px;height:40px;border:1px solid var(--line);border-radius:20px;background:var(--bg);padding:0 16px;font-size:16px}
+#menu{display:none;width:56px;height:44px;border:1px solid var(--line);border-radius:5px;background:none;padding:10px 14px;cursor:pointer}
+@media(max-width:960px){#menu{display:block}.top nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:16px}.top nav.open{display:flex}#q{width:100%;height:44px}}
+.intro{padding-block:26px 10px}
+.intro h1{font:400 clamp(36px,6vw,46px)/1.1 Righteous,Inter,sans-serif;margin-bottom:10px}
+.intro h1 a{color:inherit}
+.intro p{font-weight:300;font-size:clamp(18px,2.4vw,20px);max-width:66ch}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#recipes" aria-label="GLover Flavor Vault home"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M36 36 53 53" stroke="#2b332e" stroke-width="12" stroke-linecap="round"/><circle cx="52" cy="52" r="2.6" fill="#fff"/><path d="M41 4 50 3 46 14z" fill="#2b332e"/><circle cx="25" cy="25" r="22" fill="#2b332e"/><circle cx="25" cy="25" r="17" fill="#00794c"/><path d="M15 34C13 20 22 13 36 14c1 14-7 22-18 18" fill="#f3c65b"/><path d="M14 37 29 21" stroke="#00492e" stroke-width="2" stroke-linecap="round"/></svg></a>
+<button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 28 22" width="26" aria-hidden="true"><path d="M0 3h28M0 11h28M0 19h28" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<nav id="nav"><a href="#recipes">All recipes</a><a href="#appetizers">Appetizers</a><a href="#main-dishes">Main dishes</a><a href="#side-dishes">Side dishes</a><a href="#desserts">Desserts</a><a href="#others">Others</a><a href="#tags">Tags</a><input id="q" type="search" placeholder="Search recipes" aria-label="Search recipes"></nav>
+</div></header>
+<div class="wrap intro"><h1><a href="#recipes">GLover Flavor Vault</a></h1><p>Southern cooking with Gullah Geechee roots, modern plates and lighter options.</p>
+<button class="btn go" id="add" hidden style="margin-top:16px">Add a recipe</button></div>
+
+<style>
+main{min-height:50vh;padding-bottom:40px}
+.sec{font-size:24px;line-height:1.3;border-bottom:1px solid var(--line);margin:30px 0 26px;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+.card{position:relative;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.card:hover{border-color:var(--green)}
+.pic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card div{padding:18px 20px;display:flex;flex-direction:column;flex:1;gap:8px}
+.card h3{font-size:20px;line-height:1.25}.card h3 a{color:inherit}.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card small{margin-top:auto;padding-top:10px;font-size:13px;color:var(--soft)}
+.msg{padding:40px 0;color:var(--soft);max-width:60ch}
+.post{display:grid;grid-template-columns:230px minmax(0,1fr);gap:10px 40px;padding-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.chips a{background:var(--chip);color:var(--ink);padding:8px 12px;border-radius:4px;font-size:14px}
+.post h2.t{font-size:clamp(32px,5vw,42px);line-height:1.1;margin-bottom:18px}
+.body{font:17px/1.8 Merriweather,Georgia,serif;max-width:70ch}
+.body h3{font:700 28px/1.2 Inter,sans-serif;margin:34px 0 14px}
+.body li{margin-bottom:8px}.body ul,.body ol{padding-left:26px;margin:0}
+.body label{display:flex;gap:12px;padding:5px 0;cursor:pointer}.body label input{width:20px;height:20px;flex:none;margin-top:6px;accent-color:var(--btn)}
+.body label:has(:checked){color:var(--soft);text-decoration:line-through}
+.facts{font:600 15px Inter,sans-serif;color:var(--soft);margin:18px 0}
+.post .pic{border-radius:4px;margin-bottom:22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap" id="view"><p class="msg">Loading recipes…</p></main>
+
+<style>
+.tags{position:relative;overflow:hidden;background:#0d5138}
+.tags>svg{position:absolute;inset:0;width:100%;height:100%}
+.tags .wrap{position:relative;padding-block:46px 130px}
+.tags h2{font-weight:300;font-size:32px;color:#10271c;margin-bottom:18px}
+.tags p{display:flex;flex-wrap:wrap;gap:10px}
+.tags a{background:#1d2420;color:#fff;border-radius:22px;padding:10px 16px;font-size:14px;font-weight:600}
+footer{padding-block:24px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+</style>
+<section class="tags" id="tagband"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#f9d98c"/><stop offset="1" stop-color="#f3a66b"/></linearGradient><linearGradient id="wa" x2="0" y2="1"><stop stop-color="#e99a6b"/><stop offset="1" stop-color="#3f8a83"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h1200v300H0z"/><circle cx="880" cy="232" r="54" fill="#fff0c4"/><path fill="#5f8f6b" d="M0 262q90-34 200-16t230-6 240 10 250-12 280 14v60H0z"/><path fill="url(#wa)" d="M0 282h1200v138H0z"/><path fill="#fff0c4" opacity=".6" d="M820 292h120v5H820zm18 16h84v4h-84zm-26 18h136v5H812z"/><path fill="#2e6d4c" d="M0 330q160-46 330-14t240 70l40 34H0zM1200 312q-150-26-270 20t-190 88h460z"/><g stroke="#174c35" stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 400q2-60-12-92M66 402q-2-66 14-104M104 404q0-50-14-74M150 408q-2-52 16-84M1050 402q0-60-14-92M1084 402q0-70 16-106M1124 404q0-54-10-80M1160 404q0-60 16-88"/></g><g fill="#3a2a20"><path d="M560 336h190q-14 30-44 30H602q-30 0-42-30z"/><path d="M640 278h6v58h-6z"/><circle cx="643" cy="268" r="11"/><path d="m646 288 64-26 2 5-64 32z"/></g></svg>
+<div class="wrap"><h2>Recipe tags</h2><p id="tagl"></p></div></section>
+<footer class="wrap"><span>GLover Flavor Vault</span><span>Layout inspired by <a href="https://gitfood.org/categories">Git Food</a></span></footer>
+
+<style>
+dialog{width:min(680px,100%);max-width:100%;max-height:94dvh;border:0;border-radius:8px;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#0009}
+form{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form h2,form .w{grid-column:1/-1}form label{display:grid;gap:5px;font-weight:600;font-size:14px;align-content:start}
+form label small{font-weight:400;color:var(--soft);font-size:13px}
+form input,form select,form textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
+textarea{resize:vertical}
+#err{color:light-dark(#b3261e,#ff9d94)}
+</style>
+<dialog id="dlg"><form id="f" novalidate><h2 id="ft">Add a recipe</h2>
+<label class="w">Recipe name<input id="title" maxlength="90"></label>
+<label>Category<select id="category"><option>Appetizers</option><option>Main dishes</option><option>Side dishes</option><option>Desserts</option><option>Others</option></select></label>
+<label>Tags<input id="tagsIn" placeholder="Seafood, Healthy"></label>
+<label>Serves<input id="serves" placeholder="6"></label>
+<label>Total time<input id="time" placeholder="45 min"></label>
+<label class="w">Description or story<textarea id="about" rows="3"></textarea></label>
+<label class="w">Ingredients <small>One per line</small><textarea id="ingredients" rows="7"></textarea></label>
+<label class="w">Instructions <small>One step per line</small><textarea id="steps" rows="7"></textarea></label>
+<label class="w">Lighter option <small>Optional</small><textarea id="lighter" rows="2"></textarea></label>
+<label class="w" id="phw">Photo <small id="phs">Take one or pick from your phone</small><input id="photo" type="file" accept="image/*"></label>
+<p class="w" id="err" role="alert"></p>
+<div class="w acts" style="margin:0"><button class="btn go" id="save">Save recipe</button><button class="btn" type="button" id="cancel">Cancel</button></div>
+</form></dialog>
+<script>window.GREENBOOK=[{"id": "smoked-fish-dip", "title": "Smoked Fish Dip", "category": "Appetizers", "tags": ["Seafood", "Lowcountry", "Healthy"], "serves": "8", "time": "15 min", "art": ["#ead9b8", "#b98a55", "#6f9a52", "#f7f0dd"], "about": "A coastal cooler staple made with Greek yogurt in place of most of the mayo, so the smoke and lemon come through.", "ingredients": ["12 oz smoked mullet, mahi or trout, skin and bones removed", "1/2 cup plain Greek yogurt", "2 Tbsp mayonnaise", "1 Tbsp lemon juice", "1 celery stalk, finely diced", "2 Tbsp green onion, thinly sliced", "1 tsp hot sauce", "1/4 tsp black pepper"], "steps": ["Flake the fish into a bowl and check it again for bones.", "Stir the yogurt, mayonnaise, lemon juice, hot sauce and pepper together in a second bowl.", "Fold in the fish, celery and green onion, leaving some larger flakes.", "Chill for 30 minutes if you have time. Serve with cucumber rounds or crackers."], "lighter": "Swap the mayonnaise for more yogurt and scoop it with sliced cucumber and bell pepper.", "date": "2026-12-27", "photo": ""}, {"id": "black-eyed-pea-hummus", "title": "Black-Eyed Pea Hummus", "category": "Appetizers", "tags": ["Healthy", "Vegetarian", "Modern"], "serves": "8", "time": "10 min", "art": ["#d9b98a", "#5b3a29", "#c1441e", "#7a9a4b"], "about": "Field peas take the place of chickpeas, with toasted benne (sesame) seed on top for a Lowcountry finish.", "ingredients": ["2 cans (15 oz each) black-eyed peas, drained and rinsed", "1/4 cup tahini", "3 Tbsp lemon juice", "1 garlic clove", "1/2 tsp smoked paprika", "1/2 tsp salt", "3 Tbsp cold water", "2 Tbsp olive oil", "1 Tbsp toasted benne (sesame) seeds"], "steps": ["Blend the tahini, lemon juice and garlic until pale and thick, about 1 minute.", "Add the peas, paprika and salt, then blend while adding the cold water a spoonful at a time until smooth.", "Taste for salt and lemon.", "Spread in a shallow bowl and top with olive oil and benne seeds."], "lighter": "Skip the oil on top and use a spoonful of chopped tomato and parsley.", "date": "2026-12-27", "photo": ""}, {"id": "baked-crab-and-corn-cakes", "title": "Baked Crab and Corn Cakes", "category": "Appetizers", "tags": ["Seafood", "Lowcountry", "Modern"], "serves": "6", "time": "40 min", "art": ["#8fb06a", "#d9913c", "#f2cf63", "#c46a2b"], "about": "Mostly crab, held together just enough, with sweet corn for crunch. They brown in the oven, so there is no frying.", "ingredients": ["1 lb lump crab meat, picked over for shell", "3/4 cup corn kernels, fresh or thawed", "1/2 cup panko bread crumbs", "1 large egg", "1/4 cup mayonnaise", "1 Tbsp Dijon mustard", "2 Tbsp chopped parsley", "1 tsp Lowcountry seasoning", "1 Tbsp olive oil", "Lemon wedges"], "steps": ["Heat the oven to 425°F and oil a sheet pan.", "Whisk the egg, mayonnaise, mustard, parsley and seasoning.", "Fold in the corn, panko and crab gently. Rest 10 minutes.", "Shape 12 small cakes and set them on the pan. Brush the tops with oil.", "Bake 16 to 18 minutes, turning once, until browned and 160°F in the center.", "Serve hot with lemon."], "lighter": "Use Greek yogurt for the mayonnaise and serve over shaved cabbage.", "date": "2026-12-27", "photo": ""}, {"id": "gullah-red-rice", "title": "Gullah Red Rice", "category": "Main dishes", "tags": ["Gullah Geechee", "Rice"], "serves": "6", "time": "1 hr 10 min", "art": ["#c2411f", "#e26b35", "#7d2f1c", "#6d9a45"], "about": "Rice baked in tomato until every grain is stained red. It is a cornerstone of Gullah Geechee cooking and close kin to West African jollof.", "ingredients": ["8 oz smoked turkey sausage, sliced", "1 Tbsp oil", "1 large onion, diced", "1 green bell pepper, diced", "3 garlic cloves, minced", "1 can (6 oz) tomato paste", "2 cups low-sodium chicken broth", "1 tsp smoked paprika", "1 tsp salt", "1/2 tsp black pepper", "1/4 tsp cayenne", "1 1/2 cups long-grain white rice, rinsed until the water runs clear"], "steps": ["Heat the oven to 350°F.", "Brown the sausage in the oil in an oven-safe pot, then set it aside.", "Cook the onion and pepper in the same pot until soft, about 7 minutes. Add the garlic for 1 minute.", "Stir in the tomato paste and cook 3 minutes, until it darkens.", "Add the broth, paprika, salt, pepper and cayenne. Bring to a simmer.", "Stir in the rice and sausage, cover tightly and bake 35 to 40 minutes.", "Rest 10 minutes with the lid on, then fluff with a fork."], "lighter": "Use brown rice with 2 1/2 cups broth and bake about 65 minutes. Double the bell pepper.", "date": "2026-12-27", "photo": ""}, {"id": "shrimp-and-stone-ground-grits", "title": "Shrimp and Stone-Ground Grits", "category": "Main dishes", "tags": ["Seafood", "Lowcountry"], "serves": "4", "time": "55 min", "art": ["#f4e6b8", "#ef8a55", "#d9603a", "#6f9a45"], "about": "Creamy grits under quick-cooked shrimp in a light tomato and pepper gravy.", "ingredients": ["1 cup stone-ground grits", "4 cups water", "1 tsp salt", "1/2 cup milk", "1 Tbsp butter", "1 lb large shrimp, peeled and deveined", "2 tsp Lowcountry seasoning", "1 Tbsp olive oil", "1/2 cup diced onion", "1/2 cup diced bell pepper", "2 garlic cloves, minced", "1 cup diced tomatoes", "1/2 cup low-sodium chicken broth", "1 Tbsp lemon juice", "2 green onions, sliced"], "steps": ["Bring the water and salt to a boil and whisk in the grits. Cook on low 35 to 45 minutes, stirring often, until tender.", "Stir in the milk and butter. Cover and keep warm.", "Toss the shrimp with the seasoning.", "Sear the shrimp in the oil for 1 minute a side, then take them out.", "Cook the onion and pepper until soft, add the garlic for 30 seconds, then add the tomatoes and broth. Simmer 5 minutes.", "Return the shrimp and cook 1 to 2 minutes, until pink and opaque. Add the lemon juice.", "Spoon over the grits and top with green onion."], "lighter": "Serve the shrimp over mashed cauliflower, or half grits and half cauliflower.", "date": "2026-12-27", "photo": ""}, {"id": "frogmore-stew", "title": "Frogmore Stew", "category": "Main dishes", "tags": ["Seafood", "Gullah Geechee", "Lowcountry"], "serves": "8", "time": "50 min", "art": ["#e8c675", "#f2cf3f", "#e2673a", "#a8432a", "#f3e3b5"], "about": "The one-pot shrimp boil from St. Helena Island, South Carolina. It is named for the Frogmore community there, and there are no frogs in it.", "ingredients": ["5 quarts water", "1/3 cup seafood boil seasoning", "2 lemons, halved", "2 lbs small red potatoes", "1 1/2 lbs smoked sausage, cut in 2-inch pieces", "6 ears corn, halved", "3 lbs large shell-on shrimp", "Cocktail sauce and lemon, for serving"], "steps": ["Bring the water, seasoning and lemons to a rolling boil in a very large pot.", "Add the potatoes and cook 12 minutes.", "Add the sausage and cook 5 minutes.", "Add the corn and cook 5 minutes.", "Add the shrimp and cook 2 to 3 minutes, until pink and opaque.", "Drain right away and pour onto a covered table or big platters."], "lighter": "Use turkey sausage, cut the potatoes in half and add 2 lbs of green beans with the corn.", "date": "2026-12-27", "photo": ""}, {"id": "lowcountry-okra-soup", "title": "Lowcountry Okra Soup", "category": "Main dishes", "tags": ["Gullah Geechee", "Healthy", "Soup"], "serves": "8", "time": "1 hr 30 min", "art": ["#b8431f", "#6f9a3a", "#9cbf57", "#f0cf6a"], "about": "Okra, tomato and smoked turkey simmered low and served over rice. The okra thickens the pot by itself.", "ingredients": ["1 smoked turkey leg or wing (about 1 1/2 lbs)", "8 cups water", "1 onion, diced", "2 celery stalks, diced", "2 garlic cloves, minced", "1 can (28 oz) crushed tomatoes", "1 lb okra, sliced, fresh or frozen", "1 cup corn kernels", "1 cup lima beans, frozen", "1 tsp dried thyme", "1/2 tsp black pepper", "Salt to taste", "Cooked rice, for serving"], "steps": ["Simmer the turkey in the water for 45 minutes. Take it out and shred the meat.", "Add the onion, celery, garlic, tomatoes, thyme and pepper to the broth. Simmer 15 minutes.", "Add the okra, corn and lima beans. Simmer 20 minutes.", "Return the turkey meat, warm through, and taste before adding salt.", "Serve over a small scoop of rice."], "lighter": "Already light. Serve it without the rice, or make it vegetarian with vegetable broth and smoked paprika.", "date": "2026-12-27", "photo": ""}, {"id": "blackened-snapper-with-peach-salsa", "title": "Blackened Snapper with Peach Salsa", "category": "Main dishes", "tags": ["Seafood", "Healthy", "Modern"], "serves": "4", "time": "25 min", "art": ["#6b3a22", "#f2a24b", "#f7c56a", "#c8342b", "#5f9a4a"], "about": "A fast weeknight fish with a dark spice crust and cool, sweet peaches on top.", "ingredients": ["4 snapper fillets (6 oz each)", "1 1/2 Tbsp Lowcountry seasoning", "1 Tbsp olive oil", "2 ripe peaches, diced", "1/4 cup red onion, finely diced", "1 small jalapeño, seeded and minced", "2 Tbsp chopped cilantro", "2 Tbsp lime juice", "Pinch of salt"], "steps": ["Mix the peaches, onion, jalapeño, cilantro, lime juice and salt. Set aside.", "Pat the fish very dry and coat both sides with the seasoning.", "Turn on the vent fan. Heat a cast-iron skillet on medium-high until very hot, then add the oil.", "Cook the fish 3 to 4 minutes a side, until it flakes and reaches 145°F.", "Top with the salsa and serve right away."], "lighter": "Already light. Serve with collards or a green salad.", "date": "2026-12-27", "photo": ""}, {"id": "smothered-turkey-wings", "title": "Smothered Turkey Wings", "category": "Main dishes", "tags": ["Soul Food", "Comfort"], "serves": "6", "time": "3 hr", "art": ["#a8713a", "#7a4420", "#c98f4e", "#e6c38a"], "about": "Slow-baked wings in onion gravy, done when the meat slides off the bone.", "ingredients": ["4 lbs turkey wings, cut at the joint", "2 tsp salt", "1 tsp black pepper", "1 tsp garlic powder", "1 tsp smoked paprika", "2 Tbsp oil", "2 large onions, sliced", "4 garlic cloves, minced", "1/4 cup flour", "3 cups low-sodium chicken broth", "1 tsp dried thyme"], "steps": ["Heat the oven to 400°F. Season the wings with the salt, pepper, garlic powder and paprika.", "Roast the wings in a deep pan for 40 minutes, until browned.", "Meanwhile, cook the onions in the oil until golden, about 15 minutes. Add the garlic for 1 minute.", "Stir in the flour for 2 minutes, then whisk in the broth and thyme. Simmer until it thickens.", "Pour the gravy over the wings and cover tightly with foil.", "Lower the oven to 325°F and bake about 2 hours, until fork-tender and at least 165°F at the bone."], "lighter": "Pull off the skin after roasting and skim the fat from the gravy before serving.", "date": "2026-12-27", "photo": ""}, {"id": "collard-greens-with-smoked-turkey", "title": "Collard Greens with Smoked Turkey", "category": "Side dishes", "tags": ["Soul Food", "Healthy"], "serves": "8", "time": "1 hr 45 min", "art": ["#2f6b35", "#1f4f28", "#4f8a45", "#a8562f"], "about": "Tender greens with a rich pot liquor, using smoked turkey instead of ham hock.", "ingredients": ["3 lbs collard greens (about 3 large bunches)", "1 smoked turkey wing", "6 cups water", "1 onion, sliced", "3 garlic cloves, smashed", "2 Tbsp apple cider vinegar", "1/2 tsp red pepper flakes", "Salt to taste"], "steps": ["Simmer the turkey, onion, garlic and pepper flakes in the water for 30 minutes.", "Wash the greens in several changes of cold water until no grit is left. Pull out the thick stems and slice the leaves.", "Add the greens in batches as they wilt.", "Cover and simmer on low 45 to 60 minutes, until tender.", "Shred the turkey back into the pot, stir in the vinegar and taste for salt."], "lighter": "Leave out added salt and finish with extra vinegar and pepper.", "date": "2026-12-27", "photo": ""}, {"id": "hoppin-john", "title": "Hoppin' John", "category": "Side dishes", "tags": ["Gullah Geechee", "Rice"], "serves": "8", "time": "1 hr 30 min", "art": ["#ead9b5", "#6b3b2a", "#8c5136", "#6f9a45"], "about": "Field peas and rice cooked in the same pot liquor. Many families eat it on New Year's Day for luck.", "ingredients": ["1 cup dried field peas or black-eyed peas, soaked overnight and drained", "6 cups water", "1 smoked turkey neck or wing", "1 onion, diced", "1 bay leaf", "1 tsp salt", "1/2 tsp black pepper", "1/4 tsp cayenne", "1 1/2 cups long-grain white rice, rinsed", "2 green onions, sliced"], "steps": ["Simmer the peas, water, turkey, onion and bay leaf 45 to 60 minutes, until the peas are tender but whole.", "Drain and save the cooking liquid. Shred the turkey and throw out the bay leaf.", "Return 2 3/4 cups of the liquid to the pot with the salt, pepper and cayenne. Bring to a boil.", "Stir in the rice, peas and turkey. Cover and cook on low 18 to 20 minutes.", "Rest 10 minutes covered, fluff, and top with green onion."], "lighter": "Use 2 parts peas to 1 part rice and serve it as the main dish with greens.", "date": "2026-12-27", "photo": ""}, {"id": "oven-crisp-okra", "title": "Oven-Crisp Okra", "category": "Side dishes", "tags": ["Healthy", "Vegetarian"], "serves": "4", "time": "35 min", "art": ["#d9a550", "#7fa045", "#b8792f", "#a6c063"], "about": "Cornmeal-crusted okra with real crunch and only two tablespoons of oil.", "ingredients": ["1 lb fresh okra, cut in 1/2-inch rounds", "1/3 cup buttermilk", "3/4 cup fine cornmeal", "1 tsp Lowcountry seasoning", "1/2 tsp salt", "2 Tbsp avocado or canola oil"], "steps": ["Heat the oven to 450°F with a sheet pan inside.", "Toss the okra in the buttermilk. Mix the cornmeal, seasoning and salt in a large bowl.", "Lift the okra out, let it drip, and coat it in the cornmeal.", "Spread the oil on the hot pan with care, then add the okra in one layer.", "Bake 22 to 25 minutes, stirring once, until browned and crisp. Serve at once."], "lighter": "Already light. An air fryer at 400°F for about 12 minutes needs only a spray of oil.", "date": "2026-12-27", "photo": ""}, {"id": "cast-iron-cornbread", "title": "Cast-Iron Cornbread", "category": "Side dishes", "tags": ["Soul Food", "Vegetarian"], "serves": "8", "time": "35 min", "art": ["#e8b84a", "#c98a2c", "#f3d27a"], "about": "Hot skillet, crackling edges, and only a little honey.", "ingredients": ["1 1/2 cups yellow cornmeal", "1/2 cup all-purpose flour", "2 tsp baking powder", "1/2 tsp baking soda", "1 tsp salt", "1 1/2 cups buttermilk", "2 large eggs", "1 Tbsp honey", "4 Tbsp butter"], "steps": ["Put a 10-inch cast-iron skillet in the oven and heat to 425°F.", "Whisk the cornmeal, flour, baking powder, baking soda and salt.", "Whisk the buttermilk, eggs and honey, then stir into the dry mix until just combined.", "Melt the butter in the hot skillet, swirl, and pour most of it into the batter. Stir once.", "Pour the batter into the skillet and bake 20 to 22 minutes, until golden and a toothpick comes out clean."], "lighter": "Use white whole-wheat flour and cut the butter to 2 tablespoons.", "date": "2026-12-27", "photo": ""}, {"id": "benne-wafers", "title": "Benne Wafers", "category": "Desserts", "tags": ["Gullah Geechee", "Lowcountry"], "serves": "36 cookies", "time": "40 min", "art": ["#c98a45", "#f0dcae", "#e6c583", "#8a5427"], "about": "Thin, crisp sesame cookies. Benne seed came to the Lowcountry with enslaved West Africans, who grew it here.", "ingredients": ["3/4 cup sesame (benne) seeds", "6 Tbsp butter, soft", "3/4 cup packed brown sugar", "1 large egg", "1 tsp vanilla", "1/2 cup all-purpose flour", "1/4 tsp salt", "1/8 tsp baking soda"], "steps": ["Heat the oven to 350°F and line two sheet pans with parchment.", "Toast the seeds in a dry skillet on medium, stirring, until golden. Cool.", "Beat the butter and sugar until fluffy, then beat in the egg and vanilla.", "Stir in the flour, salt, baking soda and seeds.", "Drop level teaspoons 2 inches apart.", "Bake 7 to 9 minutes, until the edges brown. Cool on the pan 5 minutes, then move to a rack to crisp."], "lighter": "They are small and rich. Crumble one over fresh fruit and yogurt.", "date": "2026-12-27", "photo": ""}, {"id": "sweet-potato-pone", "title": "Sweet Potato Pone", "category": "Desserts", "tags": ["Gullah Geechee", "Soul Food"], "serves": "10", "time": "1 hr 20 min", "art": ["#d9702a", "#b8521c", "#f0a050", "#6b3515"], "about": "Grated sweet potato baked with ginger and molasses. It is denser and spicier than pie, with chewy edges.", "ingredients": ["2 lbs sweet potatoes, peeled and coarsely grated", "2 large eggs", "1 can (13.5 oz) coconut milk", "1/2 cup molasses", "1/3 cup brown sugar", "4 Tbsp butter, melted", "1 Tbsp fresh ginger, grated", "1 tsp cinnamon", "1/2 tsp nutmeg", "1/2 tsp salt", "1 orange, zested"], "steps": ["Heat the oven to 350°F and butter a 9 by 13 inch dish.", "Whisk everything except the sweet potatoes in a large bowl.", "Stir in the sweet potatoes and spread in the dish.", "Bake 60 to 65 minutes, until the center is set and the edges are dark.", "Cool at least 20 minutes before cutting."], "lighter": "Use light coconut milk and leave out the brown sugar. The molasses carries it.", "date": "2026-12-27", "photo": ""}, {"id": "peach-oat-crisp", "title": "Peach Oat Crisp", "category": "Desserts", "tags": ["Healthy", "Modern"], "serves": "8", "time": "50 min", "art": ["#f0a03f", "#d9803a", "#c99a5a", "#f7cf7a"], "about": "Cobbler flavor with a pecan and oat topping and far less sugar.", "ingredients": ["2 lbs peaches, sliced, fresh or thawed", "1 Tbsp lemon juice", "1 Tbsp cornstarch", "3 Tbsp maple syrup, divided", "1 cup rolled oats", "1/2 cup pecans, chopped", "1/3 cup whole-wheat flour", "1 tsp cinnamon", "1/4 tsp salt", "4 Tbsp cold butter, cubed"], "steps": ["Heat the oven to 375°F.", "Toss the peaches, lemon juice, cornstarch and 1 tablespoon of the syrup in a baking dish.", "Rub the butter into the oats, pecans, flour, cinnamon and salt until clumpy, then stir in the rest of the syrup.", "Scatter over the peaches.", "Bake 35 to 40 minutes, until bubbling and browned. Cool 10 minutes."], "lighter": "Already lighter than cobbler. Top with plain yogurt instead of ice cream.", "date": "2026-12-27", "photo": ""}, {"id": "lowcountry-seasoning", "title": "Lowcountry Seasoning", "category": "Others", "tags": ["Seasoning"], "serves": "About 1/2 cup", "time": "5 min", "art": ["#b84a22", "#7a2f18", "#e0a040", "#3f3a2a"], "about": "The house blend used across this book on shrimp, fish, crab cakes and okra. Mixing your own keeps the salt low.", "ingredients": ["2 Tbsp smoked paprika", "1 Tbsp garlic powder", "1 Tbsp onion powder", "1 Tbsp dried thyme", "2 tsp black pepper", "2 tsp celery seed", "2 tsp kosher salt", "1 tsp cayenne"], "steps": ["Whisk everything together until even.", "Store in a sealed jar away from heat. It is best within 6 months."], "lighter": "Leave out the salt and salt each dish by taste.", "date": "2026-12-27", "photo": ""}, {"id": "hibiscus-ginger-cooler", "title": "Hibiscus Ginger Cooler", "category": "Others", "tags": ["Drinks", "Healthy"], "serves": "8", "time": "20 min, plus chilling", "art": ["#a3143a", "#d63a5e", "#f2c14b", "#7a0f2c"], "about": "A tart red drink in the West African and Caribbean tradition, lightly sweetened with honey.", "ingredients": ["1 cup dried hibiscus flowers", "8 cups water, divided", "3-inch piece fresh ginger, sliced", "1 cinnamon stick", "1/3 cup honey", "1/4 cup lime juice", "Ice and orange slices, for serving"], "steps": ["Boil 4 cups of the water with the ginger and cinnamon for 10 minutes.", "Turn off the heat, add the hibiscus and steep 10 minutes.", "Strain, then stir in the honey while it is warm.", "Add the rest of the water and the lime juice. Chill and serve over ice with orange."], "lighter": "Halve the honey and top each glass with sparkling water.", "date": "2026-12-27", "photo": ""}]</script>
+<script>{
+const $=i=>document.getElementById(i),C=['Appetizers','Main dishes','Side dishes','Desserts','Others'];
+const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const list=v=>Array.isArray(v)?v:[];
+const F=['title','category','serves','time','about','lighter'];
+let R=[],loaded=false,note='',db=null,assets=null,canEdit=false,editing=null;
+const day=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):''};
+const BG={'Appetizers':'#f2c879','Main dishes':'#cfe3d2','Side dishes':'#f0d9c0','Desserts':'#f3cfc4','Others':'#c9dfe6'};
+function pic(r){
+  if(/^[\w-]+$/.test(r.photo||''))return `<img class="pic" src="/_blob/${r.photo}" alt="${esc(r.title)}" loading="lazy">`;
+  const k=list(r.art).filter(c=>/^#[0-9a-f]{6}$/i.test(c));const a=k.length?k:['#c98a45','#7a4a22','#5f8a4a'];
+  let n=7;for(const c of String(r.title))n=(n*31+c.charCodeAt(0))%9973;const rnd=()=>(n=(n*137+51)%9973)/9973;
+  let b='';for(let i=0;i<34;i++){const t=rnd()*6.28,d=Math.sqrt(rnd())*52,x=160+Math.cos(t)*d,y=90+Math.sin(t)*d,c=a[1+i%Math.max(1,a.length-1)]||a[0],w=5+rnd()*5;b+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="${(w*.62).toFixed(1)}" fill="${c}" transform="rotate(${(rnd()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+  return `<svg class="pic" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${esc(r.title)}"><path fill="${BG[r.category]||BG.Others}" d="M0 0h320v180H0z"/><ellipse cx="168" cy="99" rx="84" ry="80" fill="#0002"/><circle cx="160" cy="90" r="80" fill="#fffdf6"/><circle cx="160" cy="90" r="66" fill="#d9d4c6"/><circle cx="160" cy="91" r="63" fill="${a[0]}"/>${b}<path d="M254 30v52m-7-52v18q0 9 7 9t7-9V30m-7 40v78" stroke="#5d6660" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
+const card=r=>`<article class="card">${pic(r)}<div><h3><a href="#recipe-${esc(r.id)}">${esc(r.title)}</a></h3><p>${esc(r.about)}</p><small>${esc([r.time,day(r.date)].filter(Boolean).join(', '))}</small></div></article>`;
+const tagsOf=()=>{const m={};R.forEach(r=>list(r.tags).forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+const sections=rs=>C.map(c=>{const x=rs.filter(r=>r.category===c);return x.length?`<h2 class="sec" id="${slug(c)}">${c} (${x.length})</h2><div class="grid">${x.map(card).join('')}</div>`:''}).join('');
+function render(jump){
+  const h=location.hash.slice(1),q=$('q').value.trim().toLowerCase(),v=$('view');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash.slice(1)===(h||'recipes')));
+  $('tagl').innerHTML=tagsOf().map(([t,n])=>`<a href="#tag-${slug(t)}">${esc(t)} (${n})</a>`).join('');
+  $('tagband').hidden=!R.length;
+  if(!loaded){if(note)v.innerHTML=`<p class="msg">${esc(note)}</p>`;return}
+  if(!q&&h.startsWith('recipe-')){
+    const r=R.find(r=>'recipe-'+r.id===h);
+    if(!r){v.innerHTML='<p class="msg">That recipe is no longer here. <a href="#recipes">See all recipes</a></p>';return}
+    v.innerHTML=`<article class="post"><div class="chips"><a href="#${slug(r.category)}">${esc(r.category)}</a>${list(r.tags).map(t=>`<a href="#tag-${slug(t)}">#${esc(t)}</a>`).join('')}</div><div><h2 class="t">${esc(r.title)}</h2>${pic(r)}<div class="body"><p>${esc(r.about)}</p><p class="facts">${esc([r.serves&&'Serves '+r.serves,r.time].filter(Boolean).join(', '))}</p><h3>Ingredients</h3>${list(r.ingredients).map(i=>`<label><input type="checkbox"><span>${esc(i)}</span></label>`).join('')}<h3>Instructions</h3><ol>${list(r.steps).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.lighter?`<h3>Lighter option</h3><p>${esc(r.lighter)}</p>`:''}</div>${canEdit?'<div class="acts"><button class="btn go" id="ed">Edit recipe</button><button class="btn del" id="rm">Delete</button></div>':''}</div></article>`;
+    if(canEdit){$('ed').onclick=()=>openForm(r);let armed=false;$('rm').onclick=async e=>{const b=e.currentTarget;if(!armed){armed=true;b.textContent='Tap again to delete for good';return}b.disabled=true;try{await db.doc('recipes/'+r.id).delete();location.hash='recipes'}catch(x){b.disabled=false;b.textContent='Could not delete, try again'}}}
+    if(jump)scrollTo(0,0);return}
+  let rs=R,head='';
+  if(h.startsWith('tag-')&&!q){rs=R.filter(r=>list(r.tags).some(t=>'tag-'+slug(t)===h));const t=tagsOf().find(([t])=>'tag-'+slug(t)===h);head=`<p style="padding-top:18px">Showing recipes tagged <b>${esc(t?t[0]:h.slice(4))}</b>. <a href="#recipes">Show all</a></p>`}
+  if(q)rs=R.filter(r=>[r.title,r.about,r.category,...list(r.tags),...list(r.ingredients)].join(' ').toLowerCase().includes(q));
+  v.innerHTML=head+(sections(rs)||`<p class="msg">${R.length?'No recipes match. Try another word or tag.':'No recipes yet. Add your first one to start the book.'}</p>`);
+  if(jump){const t=!q&&(h==='tags'?$('tagband'):C.some(c=>slug(c)===h)&&$(h));if(t)t.scrollIntoView();else scrollTo(0,0)}
+}
+const vals=()=>Object.fromEntries([...F,'tagsIn','ingredients','steps'].map(k=>[k,$(k).value]));
+function openForm(r,v){
+  editing=r||null;$('ft').textContent=r?'Edit recipe':'Add a recipe';$('f').reset();$('err').textContent='';
+  if(r){F.forEach(k=>$(k).value=r[k]||'');$('tagsIn').value=list(r.tags).join(', ');['ingredients','steps'].forEach(k=>$(k).value=list(r[k]).join('\n'))}
+  if(v)Object.entries(v).forEach(([k,x])=>$(k)&&($(k).value=x));
+  $('phw').hidden=!assets;$('phs').textContent=r&&r.photo?'Pick a new one to replace the current photo':'Take one or pick from your phone';$('dlg').showModal()}
+async function shrink(file){
+  const u=URL.createObjectURL(file);
+  try{const i=new Image();i.src=u;await i.decode();const s=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*s;c.height=i.naturalHeight*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((k,x)=>c.toBlob(b=>b?k(b):x(Error()),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+$('add').onclick=()=>openForm();$('cancel').onclick=()=>$('dlg').close();
+$('f').onsubmit=async e=>{e.preventDefault();
+  const v=vals(),lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean),err=m=>$('err').textContent=m;
+  if(!v.title.trim())return err('Give the recipe a name.');
+  if(!lines(v.ingredients).length||!lines(v.steps).length)return err('Add at least one ingredient and one step.');
+  const b=$('save');b.disabled=true;b.textContent='Saving…';err('');
+  try{
+    const old=editing||{},n=new Date(),p=x=>String(x).padStart(2,'0');
+    const d={art:list(old.art),photo:old.photo||'',date:old.date||`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`};
+    F.forEach(k=>d[k]=v[k].trim());d.tags=[...new Set(v.tagsIn.split(',').map(x=>x.trim()).filter(Boolean))];d.ingredients=lines(v.ingredients);d.steps=lines(v.steps);
+    const file=$('photo').files[0];
+    if(file&&assets){let bl;try{bl=await shrink(file)}catch{throw Error('That photo could not be read. Try a JPEG or PNG.')}d.photo=(await assets.upload(bl)).id}
+    let id=old.id;if(!id){const base=slug(d.title)||'dish';id=base;for(let i=2;R.some(r=>r.id===id);i++)id=base+'-'+i}
+    await db.doc('recipes/'+id).set(d);$('dlg').close();$('q').value='';location.hash='recipe-'+id;
+  }catch(x){err(x.message||'It did not save. Check your connection and try again.')}
+  b.disabled=false;b.textContent='Save recipe'};
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+$('nav').onclick=e=>{if(e.target.matches('a')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}};
+// Tapping any in-page link clears a search, even when the hash does not change
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const same=a.hash===location.hash;$('q').value='';if(same)render(true)}});
+$('q').oninput=()=>render();$('q').onkeydown=e=>{if(e.key==='Enter'){$('nav').classList.remove('open');$('q').blur();$('view').scrollIntoView()}};
+addEventListener('hashchange',()=>render(true));
+const sort=()=>R.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(a.title).localeCompare(String(b.title)));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>$('dlg').open?{form:vals(),id:editing?.id||null}:{});
+let restore=hot?.data||null;hot?.ready?.(d=>{restore=d;tryRestore()});
+function tryRestore(){if(restore?.form&&loaded&&canEdit&&!$('dlg').open){const r=restore;restore=null;openForm(R.find(x=>x.id===r.id),r.form)}}
+async function start(){
+  if(window.GREENBOOK){R=window.GREENBOOK;loaded=true;sort();render(true);return}
+  const t=setTimeout(()=>{note='The recipes are taking a while to load. Check your connection, and make sure you are signed in to Claude.';render()},10000);
+  const use=async n=>{try{return await window.claude?.use(n)??null}catch{return null}};
+  db=await use('db');
+  if(!db){clearTimeout(t);note='Sign in to Claude to see the recipes.';render();return}
+  let first=true;
+  db.collection('recipes').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;clearTimeout(t);R=s.docs.map(d=>({...d.data(),id:d.id}));sort();loaded=true;render(first);first=false;tryRestore()},()=>{clearTimeout(t);note='The recipes could not be loaded. Close this page and open it again.';render()});
+  const u=await use('user');canEdit=u?await u.canEdit().catch(()=>false):false;
+  assets=canEdit?await use('assets'):null;$('add').hidden=!canEdit;if(loaded)render();tryRestore();
+}
+start();
+}</script>
+</body>
+</html>
