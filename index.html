@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>GLover Flavor Vault</title>
 <meta name="description" content="Where Southern soul meets modern flavor. Rooted in Gullah Geechee heritage, this culinary vault brings together timeless Southern classics, elevated modern plates, soulful dinners, and irresistible desserts. Every recipe tells a story, celebrates culture, and is made with G.Lover.">
-<meta name="claude:search" content="A digital cookbook website of Southern, Lowcountry and Gullah Geechee inspired recipes. Browse cards by appetizers, main dishes, side dishes, desserts and others, search, filter by tag, open a recipe to cook from, and add, edit or delete recipes with photos. White blog layout with green links under a red banner with a round soul food badge, like a GitFood or Mediumish recipe site.">
+<meta name="claude:search" content="A digital cookbook website of Southern, Lowcountry and Gullah Geechee inspired recipes. Browse cards by appetizers, main dishes, side dishes, desserts and others, search, filter by tag, open a recipe to cook from, and add, edit or delete recipes with photos. White blog layout with green links with a soul food pot logo in the top right corner, like a GitFood or Mediumish recipe site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&family=Righteous&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2298%22 fill=%22%23f2b632%22/%3E%3Cpath d=%22M48 124h-16a9 9 0 0 0 0 18h10M152 124h16a9 9 0 0 1 0 18h-10%22 fill=%22none%22 stroke=%22%23a52c12%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M43 112h114v28a34 34 0 0 1-34 34H77a34 34 0 0 1-34-34z%22 fill=%22%23c9401f%22/%3E%3Cpath d=%22M54 127v13a23 23 0 0 0 9 18%22 fill=%22none%22 stroke=%22%23f08a63%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M50 108c0-20 14-30 30-24 3 8 3 16 0 24z%22 fill=%22%2300794c%22/%3E%3Cpath d=%22M56 104c6-8 13-13 22-16%22 fill=%22none%22 stroke=%22%237cc08f%22 stroke-width=%222.500%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M79 108c-2-16 6-25 19-26 11 5 14 16 10 26z%22 fill=%22%232f9a5f%22/%3E%3Cpath d=%22M93 106c0-8 1-13 4-19%22 fill=%22none%22 stroke=%22%23a5dba9%22 stroke-width=%222.500%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22rotate%2818 126 98%29%22%3E%3Crect x=%22114%22 y=%2280%22 width=%2222%22 height=%2234%22 rx=%2211%22 fill=%22%23ffd95a%22/%3E%3Cpath d=%22M121 82v24M129 82v24M115 90h20M115 98h20%22 stroke=%22%23dc9a12%22 stroke-width=%222%22/%3E%3C/g%3E%3Crect x=%2235%22 y=%22104%22 width=%22130%22 height=%2214%22 rx=%227%22 fill=%22%23a52c12%22/%3E%3Cg transform=%22translate%28120 34%29 rotate%2838%29 scale%28.86%29%22%3E%3Cpath d=%22M-15-28h30l5 46h-40z%22 fill=%22%23fffaf0%22/%3E%3Cpath d=%22M-17.500-8h35l2 18h-39z%22 fill=%22%2300794c%22/%3E%3Cpath d=%22M-20 18h40v6a20 14 0 0 1-40 0z%22 fill=%22%231f1714%22/%3E%3C/g%3E%3Cg fill=%22%231f1714%22%3E%3Ccircle cx=%2293%22 cy=%2267%22 r=%222.600%22/%3E%3Ccircle cx=%2284%22 cy=%2273%22 r=%222.400%22/%3E%3Ccircle cx=%22102%22 cy=%2274%22 r=%222.400%22/%3E%3Ccircle cx=%2276%22 cy=%2266%22 r=%222.200%22/%3E%3Ccircle cx=%2272%22 cy=%2277%22 r=%222.200%22/%3E%3C/g%3E%3C/svg%3E">
@@ -30,20 +30,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:6px 18px;min-height:76px;flex-wrap:wrap}
-.logo{display:flex;margin-right:auto}.logo svg{width:52px;height:52px}
+.logo{display:flex;order:1;margin-left:auto}.logo svg{width:52px;height:52px}
 .top nav{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
 .top nav a{color:var(--soft);font-size:15px;line-height:44px}.top nav a.on{color:var(--ink);font-weight:600}
 #q{width:190px;height:40px;border:1px solid var(--line);border-radius:20px;background:var(--bg);padding:0 16px;font-size:16px}
 #menu{display:none;width:56px;height:44px;border:1px solid var(--line);border-radius:5px;background:none;padding:10px 14px;cursor:pointer}
-@media(max-width:960px){#menu{display:block}.top nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:16px}.top nav.open{display:flex}#q{width:100%;height:44px}}
+@media(max-width:960px){#menu{display:block}.top nav{display:none;order:2;width:100%;flex-direction:column;align-items:stretch;padding-bottom:16px}.top nav.open{display:flex}#q{width:100%;height:44px}}
 .intro{padding-block:26px 10px}
-.hero{background:#c9401f;color:#fffaf0;text-align:center;padding:26px 16px 20px}
-.hero h1{line-height:0;font-weight:400}.hero a{display:inline-block;border-radius:50%}.hero a:focus-visible{outline-color:#fffaf0}
-.hero svg{width:min(330px,78vw);height:auto}
-.hero p{font:400 clamp(24px,4vw,30px)/1.2 Righteous,Inter,sans-serif;margin-top:14px}
-body:has(.post) .hero{padding-block:12px}body:has(.post) .hero svg{width:150px}body:has(.post) .hero p{display:none}
+.intro h1{font:400 clamp(36px,6vw,46px)/1.1 Righteous,Inter,sans-serif;margin-bottom:10px}
+.intro h1 a{color:inherit}
 .intro p{font-weight:300;font-size:clamp(18px,2.4vw,20px);max-width:66ch}
-.intro .blurb{font-size:clamp(16px,2vw,18px);}body:has(.post) .blurb{display:none}
+.intro .tagline{font-weight:600;color:var(--green)}.intro .blurb{font-size:clamp(16px,2vw,18px);margin-top:10px}body:has(.post) .blurb{display:none}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#recipes" aria-label="GLover Flavor Vault home"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#f2b632"/>
@@ -63,32 +60,7 @@ body:has(.post) .hero{padding-block:12px}body:has(.post) .hero svg{width:150px}b
 <button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 28 22" width="26" aria-hidden="true"><path d="M0 3h28M0 11h28M0 19h28" stroke="currentColor" stroke-width="2.4"/></svg></button>
 <nav id="nav"><a href="#recipes">All recipes</a><a href="#appetizers">Appetizers</a><a href="#main-dishes">Main dishes</a><a href="#side-dishes">Side dishes</a><a href="#desserts">Desserts</a><a href="#others">Others</a><a href="#tags">Tags</a><input id="q" type="search" placeholder="Search recipes" aria-label="Search recipes"></nav>
 </div></header>
-<div class="hero"><h1><a href="#recipes" aria-label="GLover Flavor Vault. Deep Roots. Bold Flavors."><svg viewBox="0 0 240 240" aria-hidden="true">
-<defs><path id="arcTop" d="M27 120a93 93 0 0 1 186 0"/><path id="arcLow" d="M14.500 120a105.500 105.500 0 0 0 211 0"/></defs>
-<circle cx="120" cy="120" r="118" fill="#1f1714"/>
-<circle cx="120" cy="120" r="113" fill="none" stroke="#f2b632" stroke-width="2"/>
-<text font-family="Righteous, sans-serif" font-size="22" letter-spacing="1.500" fill="#f2b632" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">GLover Flavor Vault</textPath></text>
-<text font-family="Righteous, sans-serif" font-size="14" letter-spacing="1.500" fill="#fffaf0" text-anchor="middle"><textPath href="#arcLow" startOffset="50%">Deep Roots. Bold Flavors.</textPath></text>
-<g transform="translate(36 36) scale(.84)">
-<g>
-<circle cx="100" cy="100" r="98" fill="#f2b632"/>
-<path d="M48 124h-16a9 9 0 0 0 0 18h10M152 124h16a9 9 0 0 1 0 18h-10" fill="none" stroke="#a52c12" stroke-width="7" stroke-linecap="round"/>
-<path d="M43 112h114v28a34 34 0 0 1-34 34H77a34 34 0 0 1-34-34z" fill="#c9401f"/>
-<path d="M54 127v13a23 23 0 0 0 9 18" fill="none" stroke="#f08a63" stroke-width="5" stroke-linecap="round"/>
-<path d="M50 108c0-20 14-30 30-24 3 8 3 16 0 24z" fill="#00794c"/><path d="M56 104c6-8 13-13 22-16" fill="none" stroke="#7cc08f" stroke-width="2.500" stroke-linecap="round"/>
-<path d="M79 108c-2-16 6-25 19-26 11 5 14 16 10 26z" fill="#2f9a5f"/><path d="M93 106c0-8 1-13 4-19" fill="none" stroke="#a5dba9" stroke-width="2.500" stroke-linecap="round"/>
-<g transform="rotate(18 126 98)"><rect x="114" y="80" width="22" height="34" rx="11" fill="#ffd95a"/><path d="M121 82v24M129 82v24M115 90h20M115 98h20" stroke="#dc9a12" stroke-width="2"/></g>
-<rect x="35" y="104" width="130" height="14" rx="7" fill="#a52c12"/>
-<g transform="translate(120 34) rotate(38) scale(.86)">
-<path d="M-15-28h30l5 46h-40z" fill="#fffaf0"/>
-<path d="M-17.500-8h35l2 18h-39z" fill="#00794c"/>
-<path d="M-20 18h40v6a20 14 0 0 1-40 0z" fill="#1f1714"/>
-</g>
-<g fill="#1f1714"><circle cx="93" cy="67" r="2.600"/><circle cx="84" cy="73" r="2.400"/><circle cx="102" cy="74" r="2.400"/><circle cx="76" cy="66" r="2.200"/><circle cx="72" cy="77" r="2.200"/></g>
-</g>
-</g>
-</svg></a></h1><p>Timeless Soul.</p></div>
-<div class="wrap intro"><p class="blurb">Where Southern soul meets modern flavor. Rooted in Gullah Geechee heritage, this culinary vault brings together timeless Southern classics, elevated modern plates, soulful dinners, and irresistible desserts. Every recipe tells a story, celebrates culture, and is made with G.Lover.</p>
+<div class="wrap intro"><h1><a href="#recipes">GLover Flavor Vault</a></h1><p class="tagline">Deep Roots. Bold Flavors. Timeless Soul.</p><p class="blurb">Where Southern soul meets modern flavor. Rooted in Gullah Geechee heritage, this culinary vault brings together timeless Southern classics, elevated modern plates, soulful dinners, and irresistible desserts. Every recipe tells a story, celebrates culture, and is made with G.Lover.</p>
 <button class="btn go" id="add" hidden style="margin-top:16px">Add a recipe</button></div>
 
 <style>
