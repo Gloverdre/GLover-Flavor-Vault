@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>GLover Flavor Vault</title>
+<meta name="description" content="Where Southern soul meets modern flavor. Rooted in Gullah Geechee heritage, this culinary vault brings together timeless Southern classics, elevated modern plates, soulful dinners, and irresistible desserts. Every recipe tells a story, celebrates culture, and is made with G.Lover.">
 <meta name="claude:search" content="A digital cookbook website of Southern, Lowcountry and Gullah Geechee inspired recipes. Browse cards by appetizers, main dishes, side dishes, desserts and others, search, filter by tag, open a recipe to cook from, and add, edit or delete recipes with photos. Clean white blog layout with green links, like a GitFood or Mediumish recipe site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&family=Righteous&display=swap" rel="stylesheet">
@@ -38,13 +39,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .intro h1{font:400 clamp(36px,6vw,46px)/1.1 Righteous,Inter,sans-serif;margin-bottom:10px}
 .intro h1 a{color:inherit}
 .intro p{font-weight:300;font-size:clamp(18px,2.4vw,20px);max-width:66ch}
+.intro .tagline{font-weight:600;color:var(--green)}.intro .blurb{font-size:clamp(16px,2vw,18px);margin-top:10px}body:has(.post) .blurb{display:none}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#recipes" aria-label="GLover Flavor Vault home"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M36 36 53 53" stroke="#2b332e" stroke-width="12" stroke-linecap="round"/><circle cx="52" cy="52" r="2.6" fill="#fff"/><path d="M41 4 50 3 46 14z" fill="#2b332e"/><circle cx="25" cy="25" r="22" fill="#2b332e"/><circle cx="25" cy="25" r="17" fill="#00794c"/><path d="M15 34C13 20 22 13 36 14c1 14-7 22-18 18" fill="#f3c65b"/><path d="M14 37 29 21" stroke="#00492e" stroke-width="2" stroke-linecap="round"/></svg></a>
 <button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 28 22" width="26" aria-hidden="true"><path d="M0 3h28M0 11h28M0 19h28" stroke="currentColor" stroke-width="2.4"/></svg></button>
 <nav id="nav"><a href="#recipes">All recipes</a><a href="#appetizers">Appetizers</a><a href="#main-dishes">Main dishes</a><a href="#side-dishes">Side dishes</a><a href="#desserts">Desserts</a><a href="#others">Others</a><a href="#tags">Tags</a><input id="q" type="search" placeholder="Search recipes" aria-label="Search recipes"></nav>
 </div></header>
-<div class="wrap intro"><h1><a href="#recipes">GLover Flavor Vault</a></h1><p>Southern cooking with Gullah Geechee roots, modern plates and lighter options.</p>
+<div class="wrap intro"><h1><a href="#recipes">GLover Flavor Vault</a></h1><p class="tagline">Deep Roots. Bold Flavors. Timeless Soul. GLover</p><p class="blurb">Where Southern soul meets modern flavor. Rooted in Gullah Geechee heritage, this culinary vault brings together timeless Southern classics, elevated modern plates, soulful dinners, and irresistible desserts. Every recipe tells a story, celebrates culture, and is made with G.Lover.</p>
 <button class="btn go" id="add" hidden style="margin-top:16px">Add a recipe</button></div>
 
 <style>
